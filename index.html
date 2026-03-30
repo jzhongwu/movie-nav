@@ -192,7 +192,7 @@
 
 <script>
 // ========== CONFIG ==========
-const API_KEY = 'b00f0f84c4a4c7a7b2e8b9c0d1e2f3a5'; // Replace with your TMDB API key
+const API_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI1NDJlMGNmNjYwYWE2NjYyYTU1ZDk4N2JhMzVlZTY5ZCIsIm5iZiI6MTc3NDg3MzY1NS40NDEsInN1YiI6IjY5Y2E2YzM3ZjUwNDI3YWQyNDFlZDA4MiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.glsaOp-ET-xs2xIjydh21NjbKOIe5g8l3HQERSPNVmQ'; // Replace with your TMDB API key
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 const IMG_BASE = 'https://image.tmdb.org/t/p';
 const POSTER_SM = 'https://image.tmdb.org/t/p/w342';
@@ -227,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ========== API ==========
 function tmdbUrl(path, params = {}) {
-  const p = new URLSearchParams({ api_key: API_KEY, language: 'zh-CN', ...params });
+  const p = new URLSearchParams({ language: 'zh-CN', ...params });
   return `${TMDB_BASE}${path}?${p}`;
 }
 
@@ -247,7 +247,7 @@ async function fetchMovies(page = 1) {
   }
 
   try {
-    const resp = await fetch(url);
+    const resp = await fetch(url, { headers: { 'Authorization': 'Bearer ' + API_TOKEN } });
     if (!resp.ok) throw new Error('API error: ' + resp.status);
     const data = await resp.json();
     currentPage = page;
